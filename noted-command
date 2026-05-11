@@ -1,0 +1,14 @@
+# both sender and receiver: set ip address
+ip addr add 10.0.0.2/24 dev eth1
+
+# sender: add multicast route
+ip route add 224.0.0.0/4 dev eth1
+
+# sender: send multicast stream
+ffmpeg -re -stream_loop -1 -i sample.mp4 -c:v libx264 -preset ultrafast -tune zerolatency -f mpegts "udp://239.1.1.1:5000?ttl=16"
+ 
+# receiver: receive multicast at the interface with IP 10.0.0.2 
+ffplay -nodisp "udp://239.1.1.1:5000?localaddr=10.0.0.2"
+
+# either one: turn off management interface to troubleshoot
+ip link set eth0 down
