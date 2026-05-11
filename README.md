@@ -1,6 +1,7 @@
 # multicast-lab
 
 This is a simple containerlab built as a base for multicast testing. It can be modified to test more complex multicast network topologies / technologies.
+
 The topo is simple like this:
    sender (eth1)---(1/1/c1/1) r1 (1/1/c2/1)---(eth1) receiver
 Both sender and receiver use the same image based on ubunt 24.4 whilst r1 is Nokia SR-SIM (license needed).
