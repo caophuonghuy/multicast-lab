@@ -1,4 +1,4 @@
-# multicast-lab
+# multicast-lab https://github.com/caophuonghuy/multicast-lab.git
 
 This is a simple containerlab built as a base for multicast testing. It can be modified to test more complex multicast network topologies / technologies.
 
