@@ -12,7 +12,10 @@ After the lab boot up, can access the sender and receiver to verify the multicas
 
 sender:
 
-   ffmpeg -re -stream_loop -1 -i sample.mp4 -c:v libx264 -preset ultrafast -tune zerolatency -f mpegts "udp://239.1.1.1:5000?ttl=16"
+ffmpeg -re -stream_loop -1 -i sample.mp4 \
+  -c:v libx264 -preset ultrafast -tune zerolatency -g 30 -keyint_min 30 -b:v 2M -maxrate 2M -bufsize 4M \
+  -c:a mp2 -b:a 128k \
+  -f mpegts "udp://239.1.1.1:5000?ttl=16&pkt_size=1316&buffer_size=1000000"
    
 receiver:
 
