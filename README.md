@@ -45,9 +45,9 @@ Access the router in the middle:
 ssh admin@r1
 ```
 
-Join the multicast group and get the multicast stream.
+check pim is working.
 
 ```bash
-   ffplay -nodisp "udp://239.1.1.1:5000?localaddr=10.0.2.200"
+   show router pim group
 ```   
 (using commands listed in /noted-command file)
