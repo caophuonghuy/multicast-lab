@@ -9,9 +9,9 @@ mgmt:
 topology:
   kinds:
     nokia_srsim:
-      image: localhost/nokia/srsim:25.10.R2
+      image: ${srsim_r25}
       type: sr-1s
-      license: /home/License/SR-SIM/srsim-r25.txt
+      license: ${license_r25}
     linux:
       image: ghcr.io/caophuonghuy/cph-mcast:1.0
   nodes:
@@ -28,7 +28,7 @@ topology:
         - ip route add 10.0.0.0/8 via 10.0.2.1
     r1:
       kind: nokia_srsim
-      startup-config: ./configs/r1.cfg
+      startup-config: ./configs/r1.partial.cfg
   links:
     - endpoints: ["sender:eth1", "r1:1/1/c1/1"]
     - endpoints: ["receiver:eth1", "r1:1/1/c2/1"]
