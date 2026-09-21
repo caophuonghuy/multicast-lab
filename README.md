@@ -50,4 +50,3 @@ check pim is working.
 ```bash
    show router pim group
 ```   
-(using commands listed in /noted-command file)
